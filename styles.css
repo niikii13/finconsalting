@@ -1,0 +1,88 @@
+:root {
+  --primary: #2c4294;
+  --bg: #f0f3fc;
+  --accent: #f15249;
+  --text: #102145;
+  --glass: rgba(255, 255, 255, 0.56);
+  --radius: 20px;
+  --shadow-lg: 0 20px 40px rgba(28, 47, 102, 0.12), 0 4px 14px rgba(28, 47, 102, 0.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: radial-gradient(circle at top right, #e7ecfc, var(--bg));
+  color: var(--text);
+  line-height: 1.5;
+}
+.container { width: min(1120px, 92%); margin: 0 auto; }
+.section { padding: 4.5rem 0; }
+.section__title { font-size: clamp(1.7rem, 2.8vw, 2.4rem); margin-bottom: 1.5rem; color: var(--primary); }
+.glass {
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,.45);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-lg);
+}
+.header {
+  position: sticky; top: 0; z-index: 10; padding: 0.8rem 0;
+}
+.header__inner { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+.logo { color: var(--primary); text-decoration: none; font-weight: 800; font-size: 1.2rem; }
+.contacts { display: flex; flex-wrap: wrap; gap: .45rem .8rem; }
+.contacts a { color: var(--primary); text-decoration: none; font-weight: 600; font-size: .88rem; }
+.hero__grid { display: grid; gap: 1.2rem; }
+.badge { display: inline-block; background: #dfe6ff; color: var(--primary); border-radius: 999px; padding: .35rem .8rem; font-weight: 600; }
+h1 { font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.15; margin: .9rem 0; color: var(--primary); }
+.hero__subtitle { max-width: 55ch; }
+.promo { margin: 1rem 0; border-radius: 16px; padding: 1rem; border: 1px solid rgba(241, 82, 73, 0.45); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
+.btn {
+  appearance: none; border: 0; border-radius: 14px; padding: .85rem 1.2rem; font-weight: 700; cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.btn:active { transform: scale(.98); }
+.btn--accent { background: var(--accent); color: #fff; box-shadow: 0 10px 20px rgba(241,82,73,.3); }
+.btn--accent:hover { transform: translateY(-1px); }
+.btn--ghost { background: #fff; color: var(--primary); border: 1px solid #d8dff8; }
+.hero__comparison { border-radius: var(--radius); padding: 1rem; }
+.hero__comparison h2 { font-size: 1rem; margin-top: 0; }
+.comparison__row { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: .5rem; padding: .55rem 0; border-bottom: 1px solid rgba(44,66,148,.1); font-size: .9rem; }
+.comparison__head { font-weight: 700; }
+.cards { display: grid; gap: 1rem; }
+.card, .step {
+  border-radius: var(--radius); padding: 1.2rem; background: #fff; box-shadow: var(--shadow-lg);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.card:hover, .step:hover { transform: translateY(-6px); box-shadow: 0 28px 40px rgba(28,47,102,.16); }
+.services { margin: 0; padding-left: 1.2rem; display: grid; gap: .6rem; }
+.step { position: relative; overflow: hidden; }
+.step span {
+  position: absolute; top: -14px; right: 12px; font-size: 3rem; font-weight: 800;
+  color: rgba(44,66,148,.12);
+}
+.cta { border-radius: var(--radius); padding: 1.2rem; display: grid; gap: 1rem; align-items: center; }
+.form { margin-top: 1rem; border-radius: var(--radius); padding: 1.2rem; display: grid; gap: .8rem; }
+label { display: grid; gap: .35rem; font-weight: 600; }
+input {
+  border: 1px solid #d4ddfa; border-radius: 12px; padding: .72rem .9rem; font-size: 1rem;
+}
+input:focus-visible { outline: 2px solid rgba(44,66,148,.35); border-color: var(--primary); }
+.form__note { min-height: 1.2rem; margin: 0; font-size: .95rem; }
+.footer { background: #142556; color: #dfe8ff; padding: 2rem 0; }
+.footer a { color: #fff; }
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+@media (min-width: 768px) {
+  .hero__grid { grid-template-columns: 1.2fr .95fr; align-items: start; }
+  .cards--benefits, .cards--steps { grid-template-columns: repeat(2, 1fr); }
+  .cta { grid-template-columns: 1.4fr auto; }
+  .form { grid-template-columns: repeat(3, 1fr) auto; align-items: end; }
+  .form label { grid-column: span 1; }
+}
+@media (min-width: 1024px) {
+  .cards--benefits, .cards--steps { grid-template-columns: repeat(3, 1fr); }
+}
